@@ -33,5 +33,4 @@ def ai_dem_luot_kham(ds_ma_bn):
 
 def bo_ho_so_da_kham(ds_ho_so):
     """Bản sửa của ai_bo_ho_so_da_kham: đúng yêu cầu, O(n), không sửa ds_ho_so."""
-    # HOAN_THIEN
-    pass
+    return [hs for hs in ds_ho_so if hs["trang_thai"] != "da_kham"]

@@ -27,8 +27,117 @@ def main():
     """Vòng lặp menu: in MENU một lần, sau đó mỗi lượt hỏi "Chọn chức năng (0-10): ",
     làm chức năng tương ứng, in một dòng trống. Thông báo đúng từng chữ như mục 3.2 của tài liệu SRS.
     Không dừng vì lỗi ở bất kỳ thao tác nào."""
-    # HOAN_THIEN
-    pass
+    pk = PhongKham()
+    lich = LichKham()
+    print(MENU)
+
+    while True:
+        try:
+            chon = input("Chọn chức năng (0-10): ").strip()
+        except EOFError:
+            break
+
+        if chon == "1":
+            ma_bn_text = input("Mã bệnh nhân: ")
+            muc_do_text = input("Mức độ khẩn cấp (1-10): ")
+            try:
+                hang, ma_bn = pk.tiep_nhan(ma_bn_text, muc_do_text)
+                if hang == "uu_tien":
+                    print(f"Đã xếp {ma_bn} vào hàng ưu tiên.")
+                else:
+                    print(f"Đã xếp {ma_bn} vào hàng thường.")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+
+        elif chon == "2":
+            ma_bn = pk.goi_kham()
+            if ma_bn is None:
+                print("Không có bệnh nhân đang chờ.")
+            else:
+                print(f"Mời bệnh nhân {ma_bn} vào phòng khám.")
+
+        elif chon == "3":
+            ma_bn_text = input("Mã bệnh nhân: ")
+            try:
+                ma_bn = chuan_hoa_ma_bn(ma_bn_text)
+                if pk.roi_hang(ma_bn):
+                    print(f"Bệnh nhân {ma_bn} đã rời hàng chờ.")
+                else:
+                    print("Lỗi: Không tìm thấy bệnh nhân trong hàng chờ")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+
+        elif chon == "4":
+            so_ut, so_th = pk.so_cho()
+            print(f"Ưu tiên ({so_ut}): {noi(pk.hang_uu_tien.to_list())}")
+            print(f"Thường ({so_th}): {noi(pk.hang_thuong.to_list())}")
+            print(f"Vừa gọi: {noi(list(pk.gan_day))}")
+
+        elif chon == "5":
+            ma_bn_text = input("Mã bệnh nhân: ")
+            try:
+                ma_bn = chuan_hoa_ma_bn(ma_bn_text)
+                lich.dat_lich(ma_bn)
+                print(f"Đã đặt lịch cho {ma_bn}.")
+                print(f"Lịch khám: {noi(lich.ds_lich)}")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+
+        elif chon == "6":
+            ma_bn_text = input("Mã bệnh nhân: ")
+            try:
+                ma_bn = chuan_hoa_ma_bn(ma_bn_text)
+                if lich.huy_lich(ma_bn):
+                    print(f"Đã huỷ lịch của {ma_bn}.")
+                else:
+                    print("Lỗi: Không có lịch của bệnh nhân này")
+                print(f"Lịch khám: {noi(lich.ds_lich)}")
+            except ValueError as e:
+                print(f"Lỗi: {e}")
+
+        elif chon == "7":
+            ma_bn = lich.hoan_tac()
+            if ma_bn is None:
+                print("Không có thao tác để hoàn tác.")
+            else:
+                print(f"Đã hoàn tác thao tác của {ma_bn}.")
+            print(f"Lịch khám: {noi(lich.ds_lich)}")
+
+        elif chon == "8":
+            ma_bn = lich.lam_lai()
+            if ma_bn is None:
+                print("Không có thao tác để làm lại.")
+            else:
+                print(f"Đã làm lại thao tác của {ma_bn}.")
+            print(f"Lịch khám: {noi(lich.ds_lich)}")
+
+        elif chon == "9":
+            so_ngay_text = input("Số ngày nằm viện: ").strip()
+            if so_ngay_text.isascii() and so_ngay_text.isdigit():
+                so_ngay = int(so_ngay_text)
+                if 1 <= so_ngay <= 90:
+                    tien = vien_phi(so_ngay)
+                    print(f"Viện phí {so_ngay} ngày: {dinh_dang_tien(tien)}")
+                else:
+                    print("Lỗi: Số ngày phải là số nguyên từ 1 đến 90")
+            else:
+                print("Lỗi: Số ngày phải là số nguyên từ 1 đến 90")
+
+        elif chon == "10":
+            ket_qua = do_goi_het([20000, 40000, 80000])
+            print("n | list.pop(0) (ms) | LinkedQueue (ms) | deque (ms)")
+            for n, ms_list, ms_linked, ms_deque in ket_qua:
+                print(f"{n} | {ms_list} | {ms_linked} | {ms_deque}")
+
+        elif chon == "0":
+            print("Tạm biệt!")
+            print()
+            break
+
+        else:
+            print("Lựa chọn không hợp lệ, vui lòng nhập số từ 0 đến 10.")
+
+        print()
 
 
 if __name__ == "__main__":
